@@ -189,7 +189,9 @@ test('store/retrieve round-trip preserves order across drivers', async (t) => {
 
 test('retrieve raises ValueError when the driver name is unknown', async (t) => {
   const writerDriver = makeFakeDriver({ name: 'writer' });
-  const writerRunner = new ExternalStorageRunner(new ExternalStorage({ drivers: [writerDriver], payloadSizeThreshold: 0 }));
+  const writerRunner = new ExternalStorageRunner(
+    new ExternalStorage({ drivers: [writerDriver], payloadSizeThreshold: 0 })
+  );
   const storedPayloads = await writerRunner.store([makePayload(1)]);
 
   const readerDriver = makeFakeDriver({ name: 'different-name' });

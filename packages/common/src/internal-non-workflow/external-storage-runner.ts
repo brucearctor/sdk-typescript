@@ -179,18 +179,12 @@ function payloadProtoSize(payload: Payload): number {
  */
 function makeBatchSignal(abortSignal?: AbortSignal): { batchSignal: AbortSignal; batchController: AbortController } {
   const batchController = new AbortController();
-  const batchSignal = abortSignal
-    ? AbortSignal.any([batchController.signal, abortSignal])
-    : batchController.signal;
+  const batchSignal = abortSignal ? AbortSignal.any([batchController.signal, abortSignal]) : batchController.signal;
   return { batchSignal, batchController };
 }
 
 /** Invoke a driver call, wrapping non-Temporal errors as `ExternalStorageDriverOperationFailedError`. */
-async function callDriver<T>(
-  driver: StorageDriver,
-  operation: 'store' | 'retrieve',
-  fn: () => Promise<T>
-): Promise<T> {
+async function callDriver<T>(driver: StorageDriver, operation: 'store' | 'retrieve', fn: () => Promise<T>): Promise<T> {
   try {
     return await fn();
   } catch (cause) {
